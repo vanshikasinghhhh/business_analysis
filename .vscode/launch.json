@@ -1,0 +1,37 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1. Run Streamlit Dashboard",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": ["run", "${workspaceFolder}/app.py"],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "2. Run Pipeline (Live Screener Symbol)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_pipeline.py",
+            "args": ["--symbol", "${input:companySymbol}"],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "3. Run Pipeline (Offline Demo)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_pipeline.py",
+            "args": ["--demo"],
+            "console": "integratedTerminal"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "companySymbol",
+            "type": "promptString",
+            "description": "Enter NSE/BSE Symbol on Screener.in (e.g., TCS, INFY, RELIANCE, HDFCBANK)",
+            "default": "TCS"
+        }
+    ]
+}
